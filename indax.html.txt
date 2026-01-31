@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📱 SIM Codes Pakistan</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#f2f2f2;
+      display:flex;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .app{
+      width:100%;
+      max-width:550px;
+      background:#fff;
+      padding:18px;
+      border-radius:18px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      margin:0;
+      color:#111;
+      font-size:24px;
+    }
+
+    .sub{
+      text-align:center;
+      margin:6px 0 14px;
+      color:#666;
+      font-size:14px;
+    }
+
+    #search{
+      width:100%;
+      padding:12px;
+      border:1px solid #ddd;
+      border-radius:12px;
+      outline:none;
+      font-size:15px;
+    }
+
+    .tabs{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .tab{
+      border:none;
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      background:#eee;
+      font-weight:bold;
+      font-size:14px;
+    }
+
+    .tab.active{
+      background:#111;
+      color:#fff;
+    }
+
+    .cards{
+      margin-top:14px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .card{
+      border:1px solid #eee;
+      border-radius:14px;
+      padding:14px;
+      background:#fafafa;
+    }
+
+    .card h3{
+      margin:0;
+      font-size:16px;
+      color:#222;
+    }
+
+    .card p{
+      margin:6px 0 0;
+      color:#555;
+      font-size:14px;
+    }
+
+    .code-box{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .code{
+      background:#fff;
+      border:1px dashed #bbb;
+      padding:8px 10px;
+      border-radius:10px;
+      font-weight:bold;
+      font-size:14px;
+    }
+
+    .btn{
+      border:none;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:bold;
+      font-size:13px;
+    }
+
+    .copy{
+      background:#000;
+      color:#fff;
+    }
+
+    .call{
+      background:#ff3d00;
+      color:#fff;
+    }
+
+    .note{
+      margin-top:12px;
+      color:#777;
+      font-size:12px;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <h1>📱 SIM Codes Pakistan</h1>
+    <div class="sub">Telenor • Jazz • Zong • Ufone</div>
+
+    <input type="text" id="search" placeholder="Search: balance, mb, sms, minutes, helpline..." />
+
+    <div class="tabs">
+      <button class="tab active" onclick="changeNetwork('telenor')">Telenor</button>
+      <button class="tab" onclick="changeNetwork('jazz')">Jazz</button>
+      <button class="tab" onclick="changeNetwork('zong')">Zong</button>
+      <button class="tab" onclick="changeNetwork('ufone')">Ufone</button>
+    </div>
+
+    <div id="cards" class="cards"></div>
+
+    <div class="note">⚠️ Codes time ke sath change ho sakte hain. Confirm from official website/app.</div>
+  </div>
+
+  <script>
+    // NOTE: Codes can change over time, verify from official sources.
+    const data = {
+      telenor: [
+        { title: "Balance Check", desc: "Check your current balance", code: "*444#" },
+        { title: "Internet MBs Check", desc: "Check remaining internet data", code: "*999#" },
+        { title: "SMS Bundle Check", desc: "Check remaining SMS", code: "*111#" },
+        { title: "Minutes Check", desc: "Check remaining minutes", code: "*222#" },
+        { title: "Helpline", desc: "Customer care / helpline", code: "345" }
+      ],
+      jazz: [
+        { title: "Balance Check", desc: "Check your current balance", code: "*111#" },
+        { title: "Internet MBs Check", desc: "Check remaining internet data", code: "*117*11#" },
+        { title: "SMS Bundle Check", desc: "Check remaining SMS", code: "*101*2*02#" },
+        { title: "Minutes Check", desc: "Check remaining minutes", code: "*110#" },
+        { title: "Helpline", desc: "Customer care / helpline", code: "111" }
+      ],
+      zong: [
+        { title: "Balance Check", desc: "Check your current balance", code: "*222#" },
+        { title: "Internet MBs Check", desc: "Check remaining internet data", code: "*102#" },
+        { title: "SMS Bundle Check", desc: "Check remaining SMS", code: "*102#" },
+        { title: "Minutes Check", desc: "Check remaining minutes", code: "*102#" },
+        { title: "Helpline", desc: "Customer care / helpline", code: "310" }
+      ],
+      ufone: [
+        { title: "Balance Check", desc: "Check your current balance", code: "*124#" },
+        { title: "Internet MBs Check", desc: "Check remaining internet data", code: "*706#" },
+        { title: "SMS Bundle Check", desc: "Check remaining SMS", code: "*706#" },
+        { title: "Minutes Check", desc: "Check remaining minutes", code: "*706#" },
+        { title: "Helpline", desc: "Customer care / helpline", code: "333" }
+      ]
+    };
+
+    let currentNetwork = "telenor";
+
+    function changeNetwork(network){
+      currentNetwork = network;
+
+      document.querySelectorAll(".tab").forEach(btn => btn.classList.remove("active"));
+      const index = ["telenor","jazz","zong","ufone"].indexOf(network);
+      document.querySelectorAll(".tab")[index].classList.add("active");
+
+      renderCards();
+    }
+
+    function renderCards(){
+      const cardsDiv = document.getElementById("cards");
+      const searchText = document.getElementById("search").value.toLowerCase();
+
+      cardsDiv.innerHTML = "";
+
+      const list = data[currentNetwork].filter(item => {
+        return (
+          item.title.toLowerCase().includes(searchText) ||
+          item.desc.toLowerCase().includes(searchText) ||
+          item.code.toLowerCase().includes(searchText)
+        );
+      });
+
+      if(list.length === 0){
+        cardsDiv.innerHTML = `<div class="card"><h3>No result 😕</h3><p>Try different keyword.</p></div>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+
+          <div class="code-box">
+            <div class="code">${item.code}</div>
+            <button class="btn copy" onclick="copyCode('${item.code}')">Copy</button>
+            <button class="btn call" onclick="dialCode('${item.code}')">Call</button>
+          </div>
+        `;
+
+        cardsDiv.appendChild(card);
+      });
+    }
+
+    function copyCode(code){
+      navigator.clipboard.writeText(code)
+        .then(() => alert("Copied: " + code))
+        .catch(() => alert("Copy failed 😕"));
+    }
+
+    function dialCode(code){
+      // USSD code mein # hota hai, isko encode karna zaroori hota hai
+      const dial = code.replace(/#/g, "%23");
+      window.location.href = "tel:" + dial;
+    }
+
+    document.getElementById("search").addEventListener("input", renderCards);
+
+    // First load
+    renderCards();
+  </script>
+</body>
+</html>a
